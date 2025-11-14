@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Rain Prediction</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-image: url('https://thumbs.dreamstime.com/b/animated-modern-cartoon-illustration-nighttime-rainy-landscape-forest-village-house-nature-scene-featuring-countryside-316973735.jpg');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .form-container {
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.2);
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 400px;
+      color: black;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2 class="text-2xl font-bold mb-6 text-center">Rain Prediction</h2>
+    <form action="/predict" method="POST" class="space-y-4">
+      <input type="number" step="any" name="temparature" placeholder="Temperature" class="w-full px-4 py-2 border rounded" required>
+      <input type="number" step="any" name="humidity" placeholder="Humidity" class="w-full px-4 py-2 border rounded" required>
+      <input type="number" step="any" name="windspeed" placeholder="Wind Speed" class="w-full px-4 py-2 border rounded" required>
+      <input type="number" step="any" name="cloud" placeholder="Cloud" class="w-full px-4 py-2 border rounded" required>
+      <input type="number" step="any" name="sunshine" placeholder="Sunshine" class="w-full px-4 py-2 border rounded" required>
+      <input type="number" step="any" name="winddirection" placeholder="Wind Direction" class="w-full px-4 py-2 border rounded" required>
+
+      <!-- Model selection dropdown -->
+      <select name="model_name" class="w-full px-4 py-2 border rounded" required>
+        <option value="" disabled selected>Select Model</option>
+        <option value="Linear Regression">Linear Regression</option>
+        <option value="Random Forest">Random Forest</option>
+        <option value="XGBoost">XGBoost</option>
+      </select>
+
+      <button type="submit" class="bg-blue-700 text-white px-4 py-2 rounded w-full">Predict</button>
+    </form>
+
+    {% if result %}
+      <p class="mt-6 text-center text-lg font-semibold">{{ result }}</p>
+    {% endif %}
+  </div>
+</body>
+</html>
