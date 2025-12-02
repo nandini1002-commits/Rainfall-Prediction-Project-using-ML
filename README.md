@@ -33,3 +33,31 @@ Multiple ML algorithms were trained and compared to identify the best prediction
 - Rain-themed UI
 
 ## 📂 Project Structure
+project folder
+├── dataset.csv
+├── model.pkl
+├── app.py (Flask backend)
+├── static/ (CSS, images)
+├── templates/ (HTML files)
+├── requirements.txt
+├── README.md
+▶ How to Run
+Then open browser → http://127.0.0.1:5000
+
+## 📌 Output
+✔ Predicts rainfall category  
+✔ Predicts rainfall amount  
+✔ User-friendly Web UI  
+
+---
+
+## 🤝 Author
+**Nandini R**  
+MSc Computer Science | Machine Learning & Web Development Enthusiast  
+📩 Email: iamnandinishetty@gmail.com  
+🔗 LinkedIn: https://www.linkedin.com/in/nandini-r-802827350
+
+---
+
+### ⭐ If you like this project, don't forget to give a star ⭐
+
